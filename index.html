@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="In-context consistent features.">
+  <meta name="keywords" content="ICCF, Spatial understanding">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICCF: In-context Consistent Features</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <style>
+    .image-placeholder {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; background: #f0f0f0; border: 2px dashed #b5b5b5;
+      border-radius: 6px; color: #7a7a7a; font-size: 1.1rem;
+    }
+    /* Keep carousel controls outside the slides so they never cover figure content. */
+    /* Padding goes on the slides (not the carousel itself): bulma-carousel sizes
+       slides from the carousel's full width, so padding on the carousel is ignored. */
+    .demo-carousel .slider-item {
+      padding: 0 4rem 3rem;
+      box-sizing: border-box;
+    }
+    .demo-carousel .slider-navigation-previous { left: 0.5rem; }
+    .demo-carousel .slider-navigation-next { right: 0.5rem; }
+    .demo-carousel .slider-pagination { bottom: 0.75rem; }
+    .demo-carousel .slider-page { background: #b5b5b5; }
+    .demo-carousel .slider-page.is-active { background: #4a4a4a; }
+    /* Click-to-enlarge lightbox. */
+    img.zoomable { cursor: zoom-in; }
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0, 0, 0, 0.85); cursor: zoom-out; padding: 1rem;
+    }
+    .lightbox img { max-width: 100%; max-height: 100%; background: #fff; }
+  </style>
+  <link rel="icon" href="data:,">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://github.com/SwirtaB">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+      <!-- Uncomment below when new projects are finished -->
+      <!-- <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://hypernerf.github.io">
+            HyperNeRF
+          </a>
+          <a class="navbar-item" href="https://nerfies.github.io">
+            Nerfies
+          </a>
+          <a class="navbar-item" href="https://latentfusion.github.io">
+            LatentFusion
+          </a>
+          <a class="navbar-item" href="https://photoshape.github.io">
+            PhotoShape
+          </a>
+        </div>
+      </div> -->
+    </div>
+
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">ICCF: In-context Consistent Features</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://github.com/SwirtaB">Bartosz Świrta</a><sup>1,4</sup>,</span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=ISOdWukAAAAJ&hl=pl">Mikołaj Zieliński</a><sup>2,3</sup>,</span>
+            <span class="author-block">
+              <a href="https://grzegorzwilczynski.com/">Grzegorz Wilczyński</a><sup>2,4</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.pl/citations?user=0kp0MbgAAAAJ&hl=en">Przemysław Spurek</a><sup>2,4</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://cvlab.ii.pw.edu.pl/ttrzcins/index-pl.html">Tomasz Trzciński</a><sup>1,4</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=3XvUbbMAAAAJ&hl=en">Dominik Belter</a><sup>3</sup>,
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Warsaw University of Technology,</span>
+            <span class="author-block"><sup>2</sup>Jagiellonian University,</span>
+            <span class="author-block"><sup>3</sup>Poznań University of Technology,</span>
+            <span class="author-block"><sup>4</sup>IDEAS Research Institute</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="./static/iccf-manuscript.pdf"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- arXiv Link. -->
+               <!-- TODO: Add arXiv link-->
+              <!-- <span class="link-block">
+                <a href="https://arxiv.org/abs/2011.12948"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span> -->
+              <!-- Video Link. -->
+              <!-- <span class="link-block">
+                <a href="https://www.youtube.com/watch?v=MrKrnHhk8IA"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-youtube"></i>
+                  </span>
+                  <span>Video</span>
+                </a>
+              </span> -->
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="https://github.com/SwirtaB/ICCF"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+              </span>
+              <!-- Dataset Link. -->
+              <!-- <span class="link-block">
+                <a href="https://github.com/google/nerfies/releases/tag/0.1"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="far fa-images"></i>
+                  </span>
+                  <span>Data</span>
+                  </a> -->
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 1. Teaser image. -->
+<section class="teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img src="./static/images/teaser.webp" alt="ICCF teaser."/>
+      <h2 class="subtitle has-text-centered">
+        <span class="dnerf">ICCF</span> enables in-context consistent feature extraction for improved spatial understanding.
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<!-- 2. Abstract. -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Modern computer vision and scene understanding has been heavily influenced by potent image encoders, such as DINO family. Outside of high level tasks, they become important part of multi-view geometry estimation models. While very capable, reliable scene understanding requires the model to be able to infer using context rather than single view.
+          </p>
+          <p>
+            In this work, we introduce a framework for fusing semantic and geometric features from 2D visual model and reconstruction model respectively, to obtain in context 3D consistent features. Through our discriminative objective, we train small neural network to learn features that are both locally distinctive and 3D consistent within context window. At the same time, learned features are enforced to stay aligned with the feature space of original image encoder to retain their high level properties. Our method is causal by design and can be trained in self-supervised regime, providing needed flexibility.
+          </p>
+          <p>
+            To demonstrate capabilities of our approach, we evaluate it on the comprehensive set of experiments spanning: feature matching, label propagation, segmentation, 3D lifting and camera pose estimation. Across those, our method produces informative features that can be reliably correlated across context, working in both 2D and 3D regime.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 3. Method: overview video, 4. method figure. -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Overview</h2>
+        <video id="method-video" controls muted loop playsinline preload="metadata" width="100%">
+          <source src="./static/videos/iccf_overview_narrated.webm"
+                  type="video/webm">
+          <!-- <source src="./static/videos/legacy/iccf_overview_narrated.mp4"
+                  type="video/mp4"> -->
+        </video>
+      </div>
+    </div>
+
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <hr>
+        <h3 class="title is-4">Method diagram</h3>
+        <img src="./static/images/method.webp" alt="ICCF method overview."/>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 5. Demo: image carousel row, then video carousel row. -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Demo</h2>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div id="demo-images-carousel" class="carousel demo-carousel">
+        <div class="item">
+          <img class="zoomable" src="./static/images/tracks/tracks-room.webp" alt="Feature tracks in a room scene."/>
+        </div>
+        <div class="item">
+          <img class="zoomable" src="./static/images/tracks/tracks-kitchen.webp" alt="Feature tracks in a kitchen scene."/>
+        </div>
+        <div class="item">
+          <img class="zoomable" src="./static/images/tracks/tracks-reappear-bonsai.webp" alt="Feature tracks re-appearing in the bonsai scene."/>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div id="demo-videos-carousel" class="carousel demo-carousel">
+        <div class="item">
+          <video autoplay muted loop playsinline preload="metadata" width="100%">
+            <source src="./static/videos/scannet/hallway.webm" type="video/webm">
+          </video>
+        </div>
+        <div class="item">
+          <video autoplay muted loop playsinline preload="metadata" width="100%">
+            <source src="./static/videos/scannet/bathroom.webm" type="video/webm">
+          </video>
+        </div>
+        <div class="item">
+          <video autoplay muted loop playsinline preload="metadata" width="100%">
+            <source src="./static/videos/scannet/hotel_bathroom.webm" type="video/webm">
+          </video>
+        </div>
+        <div class="item">
+          <video autoplay muted loop playsinline preload="metadata" width="100%">
+            <source src="./static/videos/scannet/meeting_room.webm" type="video/webm">
+          </video>
+        </div>
+        <div class="item">
+          <video autoplay muted loop playsinline preload="metadata" width="100%">
+            <source src="./static/videos/scannet/patio.webm" type="video/webm">
+          </video>
+        </div>
+        <div class="item">
+          <video autoplay muted loop playsinline preload="metadata" width="100%">
+            <source src="./static/videos/scannet/restroom.webm" type="video/webm">
+          </video>
+        </div>
+        <div class="item">
+          <video autoplay muted loop playsinline preload="metadata" width="100%">
+            <source src="./static/videos/scannet/scannet_reel.webm" type="video/webm">
+          </video>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>
+      @misc{swirta2026iccf,
+        author        = {Świrta, Bartosz and Zieliński, Mikołaj and Wilczyński, Grzegorz and Spurek, Przemysław and Trzciński, Tomasz and Belter, Dominik},
+        title         = {ICCF: In-context Consistent Features},
+        year          = {2026}, <!-- eprint        = {TODO}, -->
+        archivePrefix = {arXiv},
+        primaryClass  = {cs.CV},
+      }
+    </code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link"
+         href="./static/iccf-manuscript.pdf" class="external-link" disabled>
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link" href="https://github.com/SwirtaB/ICCF" class="external-link" disabled>
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            We thank the authors of <a href="https://nerfies.github.io">Nerfies</a> for the page template.
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
