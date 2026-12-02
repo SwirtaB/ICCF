@@ -1,5 +1,6 @@
 # ICCF: In-context consistent features
 
+This is a branch containing project-page source code. For method source code switch to branch `main`.
 
 # Acknowledgments
 
